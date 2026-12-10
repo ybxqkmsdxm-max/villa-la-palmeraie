@@ -1,14 +1,12 @@
-{
+﻿{
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "villa-la-palmeraie",
   "main": "worker.mjs",
-  "account_id": "aa38043c693affe6169cfaeb12067702",
   "compatibility_date": "2026-12-07",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "site",
-    "binding": "ASSETS"
+    "directory": "site"
   }
 }
