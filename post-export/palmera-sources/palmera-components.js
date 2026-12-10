@@ -494,6 +494,23 @@
         img.src = "/framer/images/gm-05-about-hero.jpg";
       });
     }
+    // Portraits équipe sur /about : en navigation SPA, le CMS Framer réinjecte
+    // les photos d'origine du template (fu7704…, wScVVvc…, ttsbg…). On les
+    // remplace par les portraits Villa. Limité à /about : /dining réutilise
+    // wScVVvc… comme photo de plat et ne doit pas être touché.
+    if (pathNow() === "/about") {
+      const teamSwaps = [
+        ["fu7704LOuub0FoDZ4GzEd2uTIls", "/framer/images/team-jonathan.jpg"],
+        ["wScVVvcV3otS0pfxbkwUsgUvbQ", "/framer/images/team-marco.jpg"],
+        ["ttsbgAMiND9H5E4LyiSyhpQXM8Q", "/framer/images/team-service.jpg"],
+      ];
+      for (const [from, to] of teamSwaps) {
+        document.querySelectorAll(`img[src*="${from}"]`).forEach((img) => {
+          img.srcset = "";
+          img.src = to;
+        });
+      }
+    }
     document.querySelectorAll("a[href]").forEach((a) => {
       const h = a.getAttribute("href") || "";
       if (/booking\.com|damircosic\.com|framer\.link|framer\.com/i.test(h)) {
