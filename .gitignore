@@ -1,0 +1,8 @@
+# Artefacts de déploiement (régénérés par post-export/make-zip.py)
+*.zip
+
+# Miroir de référence d'origine (142 Mo, hors repo)
+RECON/
+
+# Dossier de travail dev (jamais publié)
+site/_review/

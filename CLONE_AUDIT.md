@@ -1,0 +1,226 @@
+# Clone Audit
+
+- Project: C:\Users\User\.gemini\antigravity\scratch\thehotel-framer-clone\site
+- Scanned files: 54
+- Findings: 458
+
+## 保真度硬伤（字体 / 图片 / 颜色）
+- 未发现
+
+## 追踪脚本 / 统计像素
+- 未发现
+
+## 原站品牌残留
+- 未发现
+
+## 日文残留
+- 未发现
+
+## TODO / 占位内容
+- 未发现
+
+## 外部依赖 / 外链风险
+- about\index.html:49 · external URL · `https://www.booking.com`
+- about\index.html:74 · external URL · `https://www.instagram.com/`
+- about\index.html:74 · external URL · `https://www.facebook.com/`
+- about\index.html:74 · external URL · `https://www.whatsapp.com/`
+- about\index.html:74 · external URL · `https://www.messenger.com/`
+- about\index.html:74 · external URL · `https://web.telegram.org/`
+- about\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- about\index.html:74 · external URL · `https://damircosic.com`
+- about\index.html:74 · external URL · `https://www.instagram.com/`
+- about\index.html:74 · external URL · `https://www.facebook.com/`
+- about\index.html:74 · external URL · `https://www.whatsapp.com/`
+- about\index.html:74 · external URL · `https://www.messenger.com/`
+- about\index.html:74 · external URL · `https://web.telegram.org/`
+- about\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- about\index.html:74 · external URL · `https://damircosic.com`
+- about\index.html:74 · external URL · `https://www.instagram.com/`
+- about\index.html:74 · external URL · `https://www.facebook.com/`
+- about\index.html:74 · external URL · `https://www.whatsapp.com/`
+- about\index.html:74 · external URL · `https://www.messenger.com/`
+- about\index.html:74 · external URL · `https://web.telegram.org/`
+- about\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- about\index.html:74 · external URL · `https://damircosic.com`
+- about\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- about\index.html:78 · external URL · `https://www.framer.com`
+- blog-posts\art-of-a-good-hotel-stay\index.html:49 · external URL · `https://www.booking.com`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\art-of-a-good-hotel-stay\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- blog-posts\art-of-a-good-hotel-stay\index.html:78 · external URL · `https://www.framer.com`
+- blog-posts\how-we-think-about-food\index.html:49 · external URL · `https://www.booking.com`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\how-we-think-about-food\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- blog-posts\how-we-think-about-food\index.html:78 · external URL · `https://www.framer.com`
+- blog-posts\local-guide-neighbourhood\index.html:49 · external URL · `https://www.booking.com`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.instagram.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.facebook.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.whatsapp.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://www.messenger.com/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://web.telegram.org/`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://damircosic.com`
+- blog-posts\local-guide-neighbourhood\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- blog-posts\local-guide-neighbourhood\index.html:78 · external URL · `https://www.framer.com`
+- contact\index.html:49 · external URL · `https://www.booking.com`
+- contact\index.html:74 · external URL · `https://www.facebook.com/`
+- contact\index.html:74 · external URL · `https://maps.google.com/maps?q=Framer%20B.V.&amp;z=15&amp;output=embed`
+- contact\index.html:74 · external URL · `https://www.instagram.com/`
+- contact\index.html:74 · external URL · `https://www.facebook.com/`
+- contact\index.html:74 · external URL · `https://www.whatsapp.com/`
+- contact\index.html:74 · external URL · `https://www.messenger.com/`
+- contact\index.html:74 · external URL · `https://web.telegram.org/`
+- contact\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- contact\index.html:74 · external URL · `https://damircosic.com`
+- contact\index.html:74 · external URL · `https://www.instagram.com/`
+- contact\index.html:74 · external URL · `https://www.facebook.com/`
+- contact\index.html:74 · external URL · `https://www.whatsapp.com/`
+- contact\index.html:74 · external URL · `https://www.messenger.com/`
+- contact\index.html:74 · external URL · `https://web.telegram.org/`
+- contact\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- contact\index.html:74 · external URL · `https://damircosic.com`
+- contact\index.html:74 · external URL · `https://www.instagram.com/`
+- contact\index.html:74 · external URL · `https://www.facebook.com/`
+- contact\index.html:74 · external URL · `https://www.whatsapp.com/`
+- contact\index.html:74 · external URL · `https://www.messenger.com/`
+- contact\index.html:74 · external URL · `https://web.telegram.org/`
+- contact\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- contact\index.html:74 · external URL · `https://damircosic.com`
+- contact\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- contact\index.html:78 · external URL · `https://www.framer.com`
+- dining\index.html:49 · external URL · `https://www.booking.com`
+- dining\index.html:74 · external URL · `https://www.instagram.com/`
+- dining\index.html:74 · external URL · `https://www.facebook.com/`
+- dining\index.html:74 · external URL · `https://www.whatsapp.com/`
+- dining\index.html:74 · external URL · `https://www.messenger.com/`
+- dining\index.html:74 · external URL · `https://web.telegram.org/`
+- dining\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- dining\index.html:74 · external URL · `https://damircosic.com`
+- dining\index.html:74 · external URL · `https://www.instagram.com/`
+- dining\index.html:74 · external URL · `https://www.facebook.com/`
+- dining\index.html:74 · external URL · `https://www.whatsapp.com/`
+- dining\index.html:74 · external URL · `https://www.messenger.com/`
+- dining\index.html:74 · external URL · `https://web.telegram.org/`
+- dining\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- dining\index.html:74 · external URL · `https://damircosic.com`
+- dining\index.html:74 · external URL · `https://www.instagram.com/`
+- dining\index.html:74 · external URL · `https://www.facebook.com/`
+- dining\index.html:74 · external URL · `https://www.whatsapp.com/`
+- dining\index.html:74 · external URL · `https://www.messenger.com/`
+- dining\index.html:74 · external URL · `https://web.telegram.org/`
+- dining\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- dining\index.html:74 · external URL · `https://damircosic.com`
+- dining\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- dining\index.html:78 · external URL · `https://www.framer.com`
+- gallery\index.html:49 · external URL · `https://www.booking.com`
+- gallery\index.html:74 · external URL · `https://www.instagram.com/`
+- gallery\index.html:74 · external URL · `https://www.facebook.com/`
+- gallery\index.html:74 · external URL · `https://www.whatsapp.com/`
+- gallery\index.html:74 · external URL · `https://www.messenger.com/`
+- gallery\index.html:74 · external URL · `https://web.telegram.org/`
+- gallery\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- gallery\index.html:74 · external URL · `https://damircosic.com`
+- gallery\index.html:74 · external URL · `https://www.instagram.com/`
+- gallery\index.html:74 · external URL · `https://www.facebook.com/`
+- gallery\index.html:74 · external URL · `https://www.whatsapp.com/`
+- gallery\index.html:74 · external URL · `https://www.messenger.com/`
+- gallery\index.html:74 · external URL · `https://web.telegram.org/`
+- gallery\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- gallery\index.html:74 · external URL · `https://damircosic.com`
+- gallery\index.html:74 · external URL · `https://www.instagram.com/`
+- gallery\index.html:74 · external URL · `https://www.facebook.com/`
+- gallery\index.html:74 · external URL · `https://www.whatsapp.com/`
+- gallery\index.html:74 · external URL · `https://www.messenger.com/`
+- gallery\index.html:74 · external URL · `https://web.telegram.org/`
+- gallery\index.html:74 · external URL · `https://framer.link/lILYaqR`
+- gallery\index.html:74 · external URL · `https://damircosic.com`
+- gallery\index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- gallery\index.html:78 · external URL · `https://www.framer.com`
+- index.html:49 · external URL · `https://www.booking.com`
+- index.html:74 · external URL · `https://www.instagram.com/`
+- index.html:74 · external URL · `https://www.facebook.com/`
+- index.html:74 · external URL · `https://www.whatsapp.com/`
+- index.html:74 · external URL · `https://www.messenger.com/`
+- index.html:74 · external URL · `https://web.telegram.org/`
+- index.html:74 · external URL · `https://framer.link/lILYaqR`
+- index.html:74 · external URL · `https://damircosic.com`
+- index.html:74 · external URL · `https://www.instagram.com/`
+- index.html:74 · external URL · `https://www.facebook.com/`
+- index.html:74 · external URL · `https://www.whatsapp.com/`
+- index.html:74 · external URL · `https://www.messenger.com/`
+- index.html:74 · external URL · `https://web.telegram.org/`
+- index.html:74 · external URL · `https://framer.link/lILYaqR`
+- index.html:74 · external URL · `https://damircosic.com`
+- index.html:74 · external URL · `https://www.instagram.com/`
+- index.html:74 · external URL · `https://www.facebook.com/`
+- index.html:74 · external URL · `https://www.whatsapp.com/`
+- index.html:74 · external URL · `https://www.messenger.com/`
+- index.html:74 · external URL · `https://web.telegram.org/`
+- index.html:74 · external URL · `https://framer.link/lILYaqR`
+- index.html:74 · external URL · `https://damircosic.com`
+- index.html:74 · external URL · `https://framer.link/Z8QCNLT`
+- index.html:78 · external URL · `https://www.framer.com`
+- legal-page\privacy-policy\index.html:49 · external URL · `https://www.booking.com`
+- legal-page\privacy-policy\index.html:74 · external URL · `https://www.instagram.com/`
+- legal-page\privacy-policy\index.html:74 · external URL · `https://www.facebook.com/`
+- legal-page\privacy-policy\index.html:74 · external URL · `https://www.whatsapp.com/`
+- legal-page\privacy-policy\index.html:74 · external URL · `https://www.messenger.com/`
+- legal-page\privacy-policy\index.html:74 · external URL · `https://web.telegram.org/`
+- 还有 258 条未展开
+
+## 结论
+- 需要处理上面的残留项后再声明可部署。

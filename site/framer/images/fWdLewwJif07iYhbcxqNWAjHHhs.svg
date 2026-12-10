@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 38" width="210" height="38" fill="none">
+  <g stroke="#1D3B31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 30V15"/>
+    <path d="M16 15C12 11.5 7.5 12 4.5 15"/>
+    <path d="M16 15C20 11.5 24.5 12 27.5 15"/>
+    <path d="M16 15C13 9.5 9 7 5.5 7.7"/>
+    <path d="M16 15C19 9.5 23 7 26.5 7.7"/>
+    <path d="M16 15C16 9.5 16 6.5 16 4.5"/>
+    <path d="M6.5 30H25.5"/>
+  </g>
+  <text x="35" y="24.5" fill="#1D3B31" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="600" letter-spacing="-0.02em">Villa la Palmeraie</text>
+</svg>
