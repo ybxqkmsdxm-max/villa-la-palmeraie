@@ -6,3 +6,10 @@ RECON/
 
 # Dossier de travail dev (jamais publié)
 site/_review/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
