@@ -35,6 +35,7 @@ export default {
           "Content-Length": String(payload.length),
           "Access-Control-Allow-Origin": "*",
           "Cache-Control": "no-cache",
+          "X-Palmera-Sliced": "1",
         },
       });
     }

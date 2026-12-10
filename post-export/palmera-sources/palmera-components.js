@@ -76,6 +76,52 @@
     rewriteRemoteImages(document);
   })();
 
+  // --- Repli client pour ?range= sur .framercms si un hébergeur statique sert le fichier entier ---
+  (function installFramercmsRangeFallback() {
+    if (window.__palmeraCmsRangeInstalled || typeof window.fetch !== "function") return;
+    window.__palmeraCmsRangeInstalled = true;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async function (input, init) {
+      const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      if (!urlStr || !urlStr.includes(".framercms") || !urlStr.includes("range=")) {
+        return origFetch(input, init);
+      }
+      let parsed;
+      try { parsed = new URL(urlStr, window.location.origin); } catch (_) { return origFetch(input, init); }
+      const rangeParam = parsed.searchParams.get("range");
+      if (!rangeParam) return origFetch(input, init);
+
+      const res = await origFetch(input, init);
+      if (!res.ok || res.headers.get("X-Palmera-Sliced") === "1") return res;
+
+      const ranges = [];
+      let expectedLen = 0;
+      for (const part of rangeParam.split(",")) {
+        const [sStr, eStr] = part.trim().split("-");
+        const start = Number(sStr), end = Number(eStr);
+        if (Number.isFinite(start) && Number.isFinite(end) && end >= start && start >= 0) {
+          ranges.push([start, end]);
+          expectedLen += (end - start + 1);
+        }
+      }
+      if (!ranges.length) return res;
+
+      const rawBuf = new Uint8Array(await res.arrayBuffer());
+      if (rawBuf.byteLength === expectedLen) {
+        return new Response(rawBuf, { status: res.status, statusText: res.statusText, headers: res.headers });
+      }
+      const slices = ranges.map(([s, e]) => rawBuf.subarray(s, Math.min(rawBuf.length, e + 1)));
+      const total = slices.reduce((n, s) => n + s.length, 0);
+      const out = new Uint8Array(total);
+      let off = 0;
+      for (const s of slices) { out.set(s, off); off += s.length; }
+      const headers = new Headers(res.headers);
+      headers.set("Content-Length", String(out.length));
+      headers.set("Content-Type", "application/octet-stream");
+      return new Response(out, { status: 200, headers });
+    };
+  })();
+
   const prefersReduced = () =>
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = () =>
