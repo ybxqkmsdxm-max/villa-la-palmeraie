@@ -199,37 +199,9 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    const prevH1 = (document.querySelector("h1")?.textContent || "").trim();
-    const all = [...document.querySelectorAll("nav a, footer a, #main a")].filter(
-      (a) => !a.closest("[data-palmera-route]")
-    );
-    const isSameDest = (a) => {
-      const raw = a.getAttribute("href") || "";
-      if (raw === "." + target || raw === target || (target === "/" && (raw === "./" || raw === "../"))) return true;
-      try {
-        const parsed = new URL(a.href, window.location.origin);
-        return parsed.origin === window.location.origin && (parsed.pathname.replace(/\/+$/, "") || "/") === target;
-      } catch (_) {
-        return false;
-      }
-    };
-    const match =
-      all.find((a) => isVis(a) && isSameDest(a)) ||
-      [...document.querySelectorAll("footer a")].find(isSameDest) ||
-      all.find(isSameDest);
-    if (match) {
-      match.click();
-      // Filet de sécurité : si le routeur SPA Framer bloque ou garde l'ancien contenu, chargement direct de la page
-      window.setTimeout(() => {
-        const nowPath = normalizeRoute(location.pathname);
-        const nowH1 = (document.querySelector("h1")?.textContent || "").trim();
-        if (nowPath !== target || (prevH1 && nowH1 === prevH1)) {
-          window.location.assign(target === "/" ? "/" : target + "/");
-        }
-      }, 650);
-    } else {
-      window.location.assign(target === "/" ? "/" : target + "/");
-    }
+    window.__palmeraNavigatingTo = target;
+    initOrUpdateDock(target);
+    window.location.assign(target === "/" ? "/" : target + "/");
   }
 
   // ------------------------------------------------------------------
@@ -677,6 +649,9 @@
   ];
 
   function initOrUpdateDock(forcedPath) {
+    if (!forcedPath && window.__palmeraNavigatingTo) {
+      forcedPath = window.__palmeraNavigatingTo;
+    }
     let dock = document.getElementById("palmera-dock");
     if (!dock) {
       dock = document.createElement("nav");
