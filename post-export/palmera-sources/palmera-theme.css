@@ -1017,29 +1017,34 @@ dialog.palmera-modal-backdrop::backdrop {
 #palmera-dock {
   position: fixed;
   left: 50%;
-  bottom: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 9995;
   display: none;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  justify-content: space-between;
+  width: calc(100vw - 16px);
+  max-width: 420px;
+  gap: 2px;
+  padding: 7px 10px;
   border-radius: 999px;
-  background: rgba(253, 253, 252, 0.92);
+  background: rgba(253, 253, 252, 0.94);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--palmera-sand-6);
-  box-shadow: 0 14px 36px rgba(29, 59, 49, 0.16);
+  box-shadow: 0 14px 36px rgba(29, 59, 49, 0.18);
+  box-sizing: border-box;
 }
 .palmera-dock-item {
   position: relative;
-  height: 36px;
-  min-width: 36px;
-  padding: 0;
+  height: 44px;
+  min-width: 40px;
+  padding: 0 4px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   color: var(--palmera-jade-12);
   background: transparent;
   border: 0;
@@ -1049,12 +1054,14 @@ dialog.palmera-modal-backdrop::backdrop {
   transition: background-color 180ms ease, color 180ms ease, padding 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .palmera-dock-item svg {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 .palmera-dock-active-label {
   display: none;
   font-family: "General Sans", sans-serif;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -1062,7 +1069,7 @@ dialog.palmera-modal-backdrop::backdrop {
 .palmera-dock-item.is-active {
   background: var(--palmera-jade-12);
   color: var(--palmera-sand-1);
-  padding: 0 11px;
+  padding: 0 13px;
   box-shadow: 0 3px 10px rgba(29, 59, 49, 0.28);
 }
 .palmera-dock-item.is-active .palmera-dock-active-label {
@@ -1286,12 +1293,13 @@ a.framer-1ryuiob p {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
-  border-radius: 3px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 4px;
   background-color: var(--palmera-sand-1);
   color: var(--palmera-jade-12);
   font-family: "General Sans", "Inter", sans-serif;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1314,7 +1322,12 @@ a.framer-1ryuiob p {
     align-items: center !important;
     justify-content: space-between !important;
     width: 100% !important;
+    min-height: 58px !important;
     gap: 12px !important;
+  }
+  .framer-eh981u .framer-14g4k5p {
+    transform: scale(1.12);
+    transform-origin: left center;
   }
   .palmera-haikei-strip {
     flex-direction: column;
