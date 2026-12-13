@@ -194,24 +194,24 @@
 
   // Titres/desc par route : le routeur Framer retombe sur le titre par défaut du site après une navigation SPA.
   const ROUTE_META = {
-    "/": ["Villa la Palmeraie — Maison d’hôtes face à l’océan à Avépozo, Lomé", "Quatre suites autour d’une piscine en mosaïque à Avépozo, Lomé : cuisine maison franco-togolaise, accueil attentif et transfert aéroport offert. Réservation directe."],
-    "/about": ["Notre maison — Villa la Palmeraie | Avépozo, Lomé", "Maison d’hôtes intime à taille humaine à Avépozo : 4 suites, piscine mosaïque et transfert aéroport inclus. Découvrez l’histoire et l’équipe de la Villa la Palmeraie."],
-    "/contact": ["Réservation et accès — Villa la Palmeraie, Avépozo Lomé", "Réservez votre suite à la Villa la Palmeraie : réponse rapide de notre équipe, transfert aéroport offert et accès facile à Avépozo, Lomé. Contactez-nous."],
-    "/dining": ["Table d’hôtes — Cuisine franco-togolaise en terrasse | Villa la Palmeraie", "Une cuisine fraîche et maison, franco-togolaise, servie sur la terrasse haute ou près de la piscine à Avépozo. Découvrez les suggestions de la maison."],
+    "/": ["Villa la Palmeraie — Maison d’hôtes près de l’océan à Avépozo, Lomé", "Quatre suites autour d’une piscine à Avépozo, Lomé : cuisine maison, accueil sur place et transfert aéroport offert. Réservation directe."],
+    "/about": ["Notre maison — Villa la Palmeraie | Avépozo, Lomé", "Quatre suites autour d’une piscine à Avépozo, avec transfert aéroport inclus. Découvrez la maison et son équipe."],
+    "/contact": ["Réservation et accès — Villa la Palmeraie, Avépozo Lomé", "Réservez votre suite à la Villa la Palmeraie : réponse rapide de notre équipe, transfert aéroport offert et accès facile à Avépozo, Lomé."],
+    "/dining": ["Table d’hôtes — Cuisine maison en terrasse | Villa la Palmeraie", "Cuisine fraîche franco-togolaise préparée sur commande, servie sur la terrasse ou près de la piscine à Avépozo."],
     "/gallery": ["Galerie photos — Suites, piscine et jardins | Villa la Palmeraie", "Visite en images de la Villa la Palmeraie : suites climatisées, piscine en mosaïque, terrasses et jardins d’Avépozo, à Lomé."],
-    "/services": ["Services de la villa — Navette, piscine et table d’hôtes | Villa la Palmeraie", "Navette aéroport offerte, piscine mosaïque, table d’hôtes sur place et services inclus pour un séjour serein à la Villa la Palmeraie, à Avépozo."],
-    "/rooms": ["Nos suites — Villa la Palmeraie | Avépozo, Lomé", "Quatre suites climatisées avec vue piscine ou mer à Avépozo : Horizon Mer, Vue Piscine, Family Room et Garden Villa. Trouvez la suite faite pour vous."],
-    "/rooms/classic-room": ["Suite Horizon Mer — Villa la Palmeraie, Avépozo Lomé", "Suite Horizon Mer pour 2 personnes : 24 m², grand lit double, douche à effet pluie, TV 43 pouces et Wi-Fi gratuit. Réservez face à l’océan à Avépozo."],
-    "/rooms/deluxe-room": ["Suite Vue Piscine — Villa la Palmeraie, Avépozo Lomé", "Suite Vue Piscine pour 2 personnes : 34 m², lit king size, baignoire îlot et douche à l’italienne, face à la piscine mosaïque d’Avépozo."],
-    "/rooms/family-room": ["Family Room — Suite familiale | Villa la Palmeraie, Avépozo", "Family Room pour 3 personnes : 48 m², deux grands lits et canapé-lit, douche à l’italienne et TV 55 pouces. L’espace famille à Avépozo, Lomé."],
-    "/rooms/garden-villa": ["Garden Villa — Villa privée avec plunge pool | Villa la Palmeraie", "Garden Villa pour 4 personnes : 180 m² privatifs, plunge pool, terrasse-jardin, salon et service majordome à la Villa la Palmeraie, Avépozo."],
-    "/rooms/junior-suite": ["Junior Suite — Villa la Palmeraie, Avépozo Lomé", "Junior Suite pour 3 personnes : 52 m², espace salon séparé, baignoire îlot, douche effet pluie et TV 65 pouces à Avépozo, Lomé."],
-    "/rooms/penthouse-suite": ["Penthouse Suite — Terrasse privée | Villa la Palmeraie, Avépozo", "Penthouse Suite au dernier étage : 110 m², terrasse privée, service majordome, salle de bains en marbre Calacatta et deux douches effet pluie."],
-    "/blog-posts/art-of-a-good-hotel-stay": ["L’Art d’un Séjour Paisible à Lomé — Villa la Palmeraie", "Conseils pour ralentir et profiter pleinement de votre séjour à Lomé : s’installer, respirer et vivre l’instant à la Villa la Palmeraie, Avépozo."],
-    "/blog-posts/how-we-think-about-food": ["Notre Table d’Hôtes à Avépozo — Villa la Palmeraie", "Le chef de la Villa la Palmeraie parle de ses producteurs, du rythme des saisons et de la simplicité en cuisine. Notre vision de la table d’hôtes."],
-    "/blog-posts/local-guide-neighbourhood": ["Guide Local d’Avépozo & Lomé — Villa la Palmeraie", "Six adresses et expériences à découvrir à pied depuis Avépozo : le littoral de Lomé, où manger, se promener et profiter du quartier."],
-    "/legal-page/privacy-policy": ["Politique de Confidentialité — Villa la Palmeraie", "Politique de confidentialité de la Villa la Palmeraie : données collectées lors d’une réservation ou d’un contact, leur usage et vos droits. Mise à jour juin 2025."],
-    "/legal-page/terms-conditions": ["Conditions Générales — Villa la Palmeraie", "Conditions générales de séjour à la Villa la Palmeraie : réservations, paiement, annulation à plus de 48 heures et règles de la maison. Mise à jour juin 2025."],
+    "/services": ["Services de la maison — Navette, piscine et table d’hôtes | Villa la Palmeraie", "Navette aéroport offerte, piscine mosaïque, table d’hôtes sur place et parking sécurisé 24h/24 à Avépozo."],
+    "/rooms": ["Nos suites — Villa la Palmeraie | Avépozo, Lomé", "Quatre suites climatisées avec vue piscine ou mer à Avépozo : Horizon Mer, Vue Piscine, Suite Familiale et Jardin Indigo."],
+    "/rooms/classic-room": ["Suite Horizon Mer — Villa la Palmeraie, Avépozo Lomé", "Suite Horizon Mer pour 2 personnes : lit double, climatisation silencieuse, kitchenette et Wi-Fi gratuit à Avépozo."],
+    "/rooms/deluxe-room": ["Suite Vue Piscine — Villa la Palmeraie, Avépozo Lomé", "Suite Vue Piscine pour 2 personnes : grand lit, douche à l’italienne et vue directe sur la piscine d’Avépozo."],
+    "/rooms/family-room": ["Suite Familiale Jardin — Villa la Palmeraie, Avépozo", "Suite Familiale Jardin pour 3 ou 4 personnes : deux grands lits, coin salon et accès au jardin à Avépozo, Lomé."],
+    "/rooms/garden-villa": ["Pavillon Piscine & Jardin — Villa la Palmeraie", "Pavillon Piscine & Jardin : calme protégé, vue dégagée sur le bassin, climatisation et parking privé à Avépozo."],
+    "/rooms/junior-suite": ["Suite Jardin Indigo — Villa la Palmeraie, Avépozo Lomé", "Suite Jardin Indigo : séjour séparé avec deux canapés et table en bois massif pour les séjours longs ou professionnels."],
+    "/rooms/penthouse-suite": ["Suite Résidence Long Séjour — Villa la Palmeraie, Avépozo", "Suite Résidence Long Séjour : salon-bureau, kitchenette équipée, Wi-Fi stable et accueil sur place à Avépozo."],
+    "/blog-posts/art-of-a-good-hotel-stay": ["Prendre le temps à Lomé — Villa la Palmeraie", "Pourquoi choisir une petite maison d’hôtes de quatre suites à Avépozo pour se reposer entre plage, piscine et travail."],
+    "/blog-posts/how-we-think-about-food": ["Notre table d’hôtes à Avépozo — Villa la Palmeraie", "Cuisine fraîche du marché de Lomé préparée sur commande, servie en terrasse face aux palmiers."],
+    "/blog-posts/local-guide-neighbourhood": ["Autour d’Avépozo & Lomé — Villa la Palmeraie", "Plage d’Avépozo, marché artisanal et itinéraires rapides vers le centre de Lomé depuis la Route Nationale 2."],
+    "/legal-page/privacy-policy": ["Politique de Confidentialité — Villa la Palmeraie", "Politique de confidentialité de la Villa la Palmeraie : données collectées lors d’une réservation et vos droits. Mise à jour décembre 2026."],
+    "/legal-page/terms-conditions": ["Conditions Générales — Villa la Palmeraie", "Conditions générales de séjour à la Villa la Palmeraie : réservations, arrivée dès 14 h, départ jusqu’à 12 h. Mise à jour décembre 2026."],
   };
 
   function applyRouteMeta() {
@@ -335,12 +335,12 @@
     ["Walk-in wardrobe", "Grand dressing & rangements"],
     ["Full dining area", "Espace repas privatif"],
     ["Airport transfer included", "Transfert aéroport Lomé-Tokoin inclus"],
-    ["The Classic Room is our entry point into comfort. With a queen bed, natural light, and a clean, minimal aesthetic, it's the perfect base for business travelers and weekend guests alike. Every detail has been considered — from the blackout curtains to the rainfall shower.", "Notre Suite Horizon Mer offre un équilibre idéal entre calme, lumière naturelle et fonctionnalité : climatisation discrète, kitchenette pratique, bureau et accès immédiat à l’air marin d’Avépozo."],
-    ["The Deluxe Room steps up in size and finish. A king bed, city or garden view, and upgraded linens make every morning feel like an occasion. The marble bathroom features a double vanity and deep soaking tub alongside the walk-in shower.", "La Suite Vue Piscine donne directement sur le bassin en mosaïque bleu turquoise bordé de palmiers. Parfaite pour les voyageurs en quête de sérénité à quelques kilomètres du centre de Lomé."],
+    ["The Classic Room is our entry point into comfort. With a queen bed, natural light, and a clean, minimal aesthetic, it's the perfect base for business travelers and weekend guests alike. Every detail has been considered — from the blackout curtains to the rainfall shower.", "Notre Suite Horizon Mer est calme et lumineuse, avec climatisation silencieuse, kitchenette pratique, bureau et accès direct à la terrasse."],
+    ["The Deluxe Room steps up in size and finish. A king bed, city or garden view, and upgraded linens make every morning feel like an occasion. The marble bathroom features a double vanity and deep soaking tub alongside the walk-in shower.", "La Suite Vue Piscine donne directement sur le bassin en mosaïque et les palmiers, au calme à quelques kilomètres du centre de Lomé."],
     ["The Family Room is designed for guests traveling with children without sacrificing style or comfort. Two queen beds, a pull-out sofa, and a generous bathroom make it practical, while the considered decor and quality finishes keep it feeling like a hotel rather than a holiday apartment.", "Conçue pour les familles ou séjours partagés, la Suite Familiale Jardin réunit de beaux volumes, une literie généreuse, le Wi-Fi haut débit gratuit et un accès direct aux espaces arborés."],
     ["The Junior Suite introduces a separate living area with a plush sofa and work desk, making it ideal for longer stays or guests who simply want more room to breathe. Floor-to-ceiling windows frame the city skyline, and the bathroom offers a freestanding tub and walk-in rain shower.", "Avec son grand séjour indépendant doté de deux canapés et d’une table ronde en bois massif, la Suite Jardin Indigo répond aux attentes des missions professionnelles comme des escapades détendues."],
-    ["The Garden Villa is a fully private retreat set within the hotel grounds. With its own entrance, outdoor terrace, plunge pool, and living room, it operates as a self-contained luxury residence. Ideal for honeymoons, extended stays, or guests who value absolute privacy.", "Le Pavillon Piscine & Jardin incarne l’esprit maison d’hôtes de Villa la Palmeraie : calme protégé, vue dégagée sur la piscine, climatisation silencieuse et parking sécurisé 24h/24."],
-    ["The Penthouse Suite occupies the top floor with panoramic city views from every room. A full dining area, private terrace, walk-in wardrobe, and butler service set this apart from anything else in the building. The master bathroom is finished in Calacatta marble with a deep soaking tub and dual rain showers.", "Pensée comme un pied-à-terre togolais clé en main, la Suite Résidence Long Séjour associe espace salon-bureau, kitchenette complète, Wi-Fi stable et équipe chaleureuse multilingue (français, anglais, allemand)."],
+    ["The Garden Villa is a fully private retreat set within the hotel grounds. With its own entrance, outdoor terrace, plunge pool, and living room, it operates as a self-contained luxury residence. Ideal for honeymoons, extended stays, or guests who value absolute privacy.", "Le Pavillon Piscine & Jardin offre le calme d’une maison d’hôtes : vue dégagée sur la piscine, climatisation silencieuse et parking sécurisé 24h/24."],
+    ["The Penthouse Suite occupies the top floor with panoramic city views from every room. A full dining area, private terrace, walk-in wardrobe, and butler service set this apart from anything else in the building. The master bathroom is finished in Calacatta marble with a deep soaking tub and dual rain showers.", "La Suite Résidence Long Séjour est prête à vivre : salon-bureau, kitchenette équipée, Wi-Fi stable et accueil en français, anglais ou allemand."],
 
     // FAQs Rooms CMS
     ["Check-in is from 3pm. Check-out is by 11am. Early check-in and late check-out can be arranged subject to availability. Please contact us in advance and we will do our best to accommodate you.", "L’arrivée s’effectue à partir de 14h00 et le départ jusqu’à 12h00. Une arrivée anticipée ou un départ tardif peut être organisé selon disponibilité."],
@@ -371,23 +371,23 @@
     ["Wellness", "Détente"],
     ["Other", "Maison"],
     ["Seasonal ingredients, a considered wine list, and a dining room that is genuinely worth the visit.", "Cuisine maison franco-togolaise servie sur la terrasse haute ou près du bassin."],
-    ["Secure underground parking with valet service, EV charging, and 24-hour security on each level.", "Navette offerte depuis l’aéroport Lomé-Tokoin et parking privé sécurisé 24h/24."],
+    ["Secure underground parking with valet service, EV charging, and 24-hour security on each level.", "Parking privé surveillé 24h/24 et transfert offert depuis l’aéroport de Lomé-Tokoin."],
     ["Same-day laundry, dry cleaning, and pressing for all garments. Drop off by 9am and back by evening.", "Climatisation silencieuse, kitchenette, coffre-fort et Wi-Fi haut débit gratuit."],
-    ["A full-service spa with pool, sauna, steam room, and a complete treatment menu for every guest.", "Piscine mosaïque bordée de palmiers et transats à deux pas de la plage."],
+    ["A full-service spa with pool, sauna, steam room, and a complete treatment menu for every guest.", "Piscine extérieure en mosaïque bordée de palmiers, transats et jardin au calme."],
     ["The Restaurant at The Hotel serves breakfast, lunch, and dinner daily. Our kitchen works with local producers to keep the menu seasonal and honest. The dining room seats 60, with a private dining room for up to 14. Weekend brunch is served from 10am to 3pm. See the menu.", "Notre table d’hôtes sert chaque jour petits-déjeuners, déjeuners et dîners préparés à la demande sur la terrasse haute ou près de la piscine. Une cuisine sincère mêlant classiques européens et spécialités togolaises."],
-    ["Our underground garage accommodates up to 80 vehicles with 24-hour security and CCTV coverage on every level. Valet parking is available at the main entrance. Electric vehicle charging stations are available on Level B1. Daily and overnight rates apply.", "Profitez d’un transfert aéroport Lomé-Tokoin offert sur simple demande ainsi que d’un parking privé gratuit et sécurisé 24h/24 au sein de la résidence."],
-    ["Our laundry service collects garments from your room, cleans and presses them, and returns them the same day when dropped off before 9am. Express 4-hour service is available at an additional charge. Dry cleaning, pressing only, and shoe care are also offered.", "Nos 4 suites offrent climatisation silencieuse, linge de maison soigné, Wi-Fi haut débit gratuit, coffre-fort et service de blanchisserie sur place."],
-    ["The Hotel Spa offers a full menu of treatments across massage, facials, body wraps, and hydrotherapy. Our facilities include a heated indoor pool, steam room, sauna, and relaxation lounge. Treatments can be booked at the spa desk. Day passes are available to non-resident guests.", "La piscine mosaïque extérieure, entourée de bougainvilliers et de palmiers, invite à la détente à toute heure dans une atmosphère calme et intimiste."],
-    ["Our concierge team is available around the clock to arrange airport transfers, restaurant reservations, city tours, theatre tickets, and anything else that makes your stay easier. Private car hire and chauffeur service are available on request.", "Notre équipe familiale vous accueille en français, anglais et allemand pour organiser vos trajets à Lomé, sorties vers la plage ou repas sur mesure."],
+    ["Our underground garage accommodates up to 80 vehicles with 24-hour security and CCTV coverage on every level. Valet parking is available at the main entrance. Electric vehicle charging stations are available on Level B1. Daily and overnight rates apply.", "Transfert offert depuis l’aéroport de Lomé-Tokoin sur simple demande et parking privé gratuit surveillé 24h/24 dans la propriété."],
+    ["Our laundry service collects garments from your room, cleans and presses them, and returns them the same day when dropped off before 9am. Express 4-hour service is available at an additional charge. Dry cleaning, pressing only, and shoe care are also offered.", "Nos 4 suites ont une climatisation silencieuse, du linge propre, le Wi-Fi haut débit gratuit, un coffre-fort et un service de blanchisserie."],
+    ["The Hotel Spa offers a full menu of treatments across massage, facials, body wraps, and hydrotherapy. Our facilities include a heated indoor pool, steam room, sauna, and relaxation lounge. Treatments can be booked at the spa desk. Day passes are available to non-resident guests.", "La piscine extérieure en mosaïque, entourée de palmiers et de bougainvilliers, reste accessible toute la journée au calme."],
+    ["Our concierge team is available around the clock to arrange airport transfers, restaurant reservations, city tours, theatre tickets, and anything else that makes your stay easier. Private car hire and chauffeur service are available on request.", "Notre équipe vous accueille en français, anglais et allemand pour organiser vos trajets à Lomé, vos sorties à la plage ou vos repas."],
 
     // Avis voyageurs vérifiés (Tripadvisor 5,0/5 & Google 4,2/5)
     ["James Whitfield", "Vincent Pagnac"],
-    ["London, UK", "Séjour d’affaires · Tripadvisor (5,0 / 5)"],
-    ["Marta Ferrara", "Gilles M"],
-    ["Milan, Italy", "Séjour couple · Tripadvisor (5,0 / 5)"],
+    ["London, UK", "Séjour vérifié · Tripadvisor (5,0 / 5)"],
+    ["Marta Ferrara", "Gilles M."],
+    ["Milan, Italy", "Séjour vérifié · Tripadvisor (5,0 / 5)"],
     ["Everything about the stay was considered. The room was quiet, the bed was perfect, and the staff never made us feel like we were asking for too much.", "Chambres calmes et très propres, accueil attentionné et délicieuse table d’hôtes face aux palmiers."],
-    ["The penthouse is one of the best rooms I have stayed in anywhere in the world. The terrace alone is worth the trip. Breakfast was outstanding. Highly recommended.", "Piscine impeccable, climatisation discrète et transfert aéroport ponctuel. Mon adresse à chaque passage à Lomé."],
-    ["We came for our anniversary and the hotel made it feel special without being over the top. The villa was private, spacious, and the plunge pool was a dream. Thank you.", "Un havre de paix à deux pas de l’océan : suite spacieuse avec kitchenette et petit-déjeuner sur la terrasse haute."],
+    ["The penthouse is one of the best rooms I have stayed in anywhere in the world. The terrace alone is worth the trip. Breakfast was outstanding. Highly recommended.", "Piscine propre, climatisation discrète et transfert aéroport ponctuel. Mon adresse à chaque passage à Lomé."],
+    ["We came for our anniversary and the hotel made it feel special without being over the top. The villa was private, spacious, and the plunge pool was a dream. Thank you.", "Suite spacieuse avec kitchenette, piscine propre et petit-déjeuner servi sur la terrasse du haut."],
 
     // Dining Menu (.framercms)
     ["THE MENU", "LA CARTE"],
@@ -399,7 +399,7 @@
     ["Fresh burrata, heirloom tomatoes, basil oil, sea salt. Simple and seasonal.", "Produits locaux ultra-frais relevés à l’huile d’olive et herbes du jardin."],
     ["Roasted Sea Bass", "Bar & Dorade Grillée d’Avépozo"],
     ["Line-caught sea bass, fennel puree, caperberries, brown butter. The signature evening dish.", "Poisson frais de la côte togolaise grillé aux aromates, servi avec légumes sautés et riz parfumé."],
-    ["Negroni", "Jus de Bissap Glacé & Cocktails Maison"],
+    ["Negroni", "Jus de bissap glacé & cocktails"],
     ["Campari, sweet vermouth, gin, orange peel. Stirred, never shaken. The bar's most ordered drink.", "Jus naturel d’hibiscus infusé au gingembre et citron vert, ou cocktails frais au bord de la piscine."],
     ["Chocolate Fondant", "Moelleux Chocolat & Sorbet Tropical"],
     ["Warm dark chocolate fondant, vanilla bean ice cream, cocoa soil. Allow 12 minutes.", "Cœur fondant au cacao d’Afrique de l’Ouest accompagné d’une glace vanille onctueuse."],
@@ -415,14 +415,14 @@
 
     // About Team (.framercms)
     ["Head Chef", "Cuisine & Table d’Hôtes"],
-    ["Marco trained in Bologna and Lyon before leading kitchens in London and Singapore. He joined Villa la Palmeraie to build a restaurant that cooks honestly and sources locally. His tasting menu changes every month.", "Une cuisine sincère préparée à la demande, mêlant recettes européennes et saveurs togolaises servies en terrasse."],
-    ["Jonathan has been with The Hotel since its opening. Before joining us he spent fifteen years in hospitality management across Europe and Asia. He believes a great hotel is one where the guest never has to ask twice.", "Un accueil personnel et attentif dès votre arrivée à l’aéroport de Lomé-Tokoin. Notre direction trilingue veille au confort et à la sérénité de chacun de nos quatre hôtes."],
-    ["Elena Vasquez", "Service & Propreté"],
-    ["Head of Guest Experience", "Entretien quotidien & conciergerie"],
-    ["Elena manages all guest-facing operations and ensures that every stay runs without friction. She has a background in luxury travel consultancy and knows that the details are what guests remember.", "Chaque suite est préparée avec rigueur : linge immaculé, climatisation silencieuse vérifiée et attention discrète tout au long de votre passage à Avépozo."],
+    ["Marco trained in Bologna and Lyon before leading kitchens in London and Singapore. He joined Villa la Palmeraie to build a restaurant that cooks honestly and sources locally. His tasting menu changes every month.", "Cuisine familiale préparée à la demande : plats européens et spécialités togolaises servis en terrasse."],
+    ["Jonathan has been with The Hotel since its opening. Before joining us he spent fifteen years in hospitality management across Europe and Asia. He believes a great hotel is one where the guest never has to ask twice.", "Accueil dès votre arrivée à l’aéroport de Lomé-Tokoin, en français, anglais ou allemand. Nous restons disponibles tout au long de votre séjour."],
+    ["Elena Vasquez", "Service & entretien"],
+    ["Head of Guest Experience", "Entretien quotidien des suites"],
+    ["Elena manages all guest-facing operations and ensures that every stay runs without friction. She has a background in luxury travel consultancy and knows that the details are what guests remember.", "Les chambres sont nettoyées chaque jour, avec du linge frais et une climatisation vérifiée avant votre arrivée."],
 
     // Journal / Blog (.framercms)
-    ["The Art of a Good Hotel Stay", "Pourquoi choisir une maison d’hôtes intime à Lomé"],
+    ["The Art of a Good Hotel Stay", "Pourquoi choisir une petite maison d’hôtes à Lomé"],
     ["How We Think About Food", "Cuisine européenne et togolaise sur notre terrasse"],
     ["A practical guide to slowing down, unpacking properly, and actually enjoying where you are.", "Les avantages d’une adresse à 4 suites à Avépozo pour se reposer entre mer, piscine et rendez-vous professionnels."],
     ["Our head chef on the suppliers, the seasons, and why simplicity wins every time.", "Du petit-déjeuner matinal aux grillades du soir face aux palmiers : notre philosophie de la table d’hôtes."],
@@ -516,7 +516,7 @@
       } else if (trimmed.includes("&amp;")) {
         toUpdate.push([node, raw.replace(/&amp;/g, "&")]);
       } else if (trimmed.includes("Marco trained in Bologna")) {
-        toUpdate.push([node, "Une cuisine sincère préparée à la demande, mêlant recettes européennes et saveurs togolaises servies en terrasse."]);
+        toUpdate.push([node, "Cuisine familiale préparée à la demande : plats européens et spécialités togolaises servis en terrasse."]);
       } else if (trimmed.includes("The Hotel")) {
         toUpdate.push([node, raw.replace(/The Hotel/g, "Villa la Palmeraie")]);
       } else if (trimmed.includes("privacy@thehotel.com") || trimmed.includes("info@thehotel.com")) {
