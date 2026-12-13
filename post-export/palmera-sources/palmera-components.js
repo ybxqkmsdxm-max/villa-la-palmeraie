@@ -231,6 +231,31 @@
     routeSwitchTimer = window.setTimeout(() => document.documentElement.classList.remove("palmera-route-switching"), 450);
   }
 
+  function getDockIndex(route) {
+    const norm = normalizeRoute(route);
+    const idx = DOCK_ITEMS.findIndex((it) => it.href === norm);
+    return idx >= 0 ? idx : 0;
+  }
+
+  function applyArrivalSlide() {
+    if (prefersReduced() || window.innerWidth > 809) return;
+    try {
+      const raw = sessionStorage.getItem("palmeraNavSlide");
+      if (!raw) return;
+      sessionStorage.removeItem("palmeraNavSlide");
+      const data = JSON.parse(raw);
+      if (!data || Date.now() - (data.ts || 0) > 2500) return;
+      const dir = data.dir === "backward" ? "backward" : "forward";
+      document.documentElement.dataset.palmeraSlide = dir;
+      const cls = dir === "backward" ? "palmera-slide-in-left" : "palmera-slide-in-right";
+      document.documentElement.classList.add(cls);
+      window.setTimeout(() => {
+        document.documentElement.classList.remove(cls);
+        delete document.documentElement.dataset.palmeraSlide;
+      }, 360);
+    } catch (_) {}
+  }
+
   function navigateSPA(href) {
     const target = normalizeRoute(href);
     const current = normalizeRoute(location.pathname);
@@ -238,9 +263,29 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
+    const destUrl = target === "/" ? "/" : target + "/";
+    const fromIdx = getDockIndex(current);
+    const toIdx = getDockIndex(target);
+    const dir = toIdx >= fromIdx ? "forward" : "backward";
+
     window.__palmeraNavigatingTo = target;
-    initOrUpdateDock(target);
-    window.location.assign(target === "/" ? "/" : target + "/");
+    initOrUpdateDock(target, true);
+
+    if (prefersReduced() || window.innerWidth > 809) {
+      window.location.assign(destUrl);
+      return;
+    }
+
+    document.documentElement.dataset.palmeraSlide = dir;
+    try {
+      sessionStorage.setItem("palmeraNavSlide", JSON.stringify({ dir, fromIdx, toIdx, ts: Date.now() }));
+    } catch (_) {}
+
+    // Slide visuel Framer de la pilule (~220ms) + glissement directionnel de la page avant chargement
+    document.documentElement.classList.add(dir === "forward" ? "palmera-slide-out-left" : "palmera-slide-out-right");
+    window.setTimeout(() => {
+      window.location.assign(destUrl);
+    }, 220);
   }
 
   // ------------------------------------------------------------------
@@ -687,80 +732,59 @@
     { href: "/contact", label: "Contact", svg: '<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/>' },
   ];
 
-  // Lecture de la direction du slide cross-document (View Transitions API)
-  if (typeof window !== "undefined") {
-    window.addEventListener("pagereveal", (e) => {
-      if (!e || !e.viewTransition) return;
-      try {
-        const raw = window.sessionStorage.getItem("palmeraNavSlide");
-        if (!raw) return;
-        const info = JSON.parse(raw);
-        if (info && Date.now() - info.ts < 4000 && info.dir) {
-          e.viewTransition.types.add(info.dir);
-        }
-      } catch (_) {}
-    });
-  }
-
-  function positionDockIndicator(dock, activeBtn, immediate) {
-    if (!dock || !activeBtn) return;
-    const ind = dock.querySelector(".palmera-dock-indicator");
-    if (!ind) return;
-    const dr = dock.getBoundingClientRect();
-    const br = activeBtn.getBoundingClientRect();
-    if (!br.width) return;
-    const x = br.left - dr.left;
-    if (immediate) {
-      const prev = ind.style.transition;
-      ind.style.transition = "none";
-      ind.style.width = `${br.width.toFixed(1)}px`;
-      ind.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-      ind.classList.add("is-ready");
-      void ind.offsetWidth;
-      ind.style.transition = prev || "";
-    } else {
-      ind.style.width = `${br.width.toFixed(1)}px`;
-      ind.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-      ind.classList.add("is-ready");
+  function positionDockPill(dock, activeBtn, animate) {
+    const pill = dock && dock.querySelector("#palmera-dock-pill");
+    if (!pill || !activeBtn) return;
+    if (!animate || prefersReduced()) pill.classList.add("no-anim");
+    else pill.classList.remove("no-anim");
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop;
+    const w = activeBtn.offsetWidth;
+    const h = activeBtn.offsetHeight;
+    if (w > 0 && h > 0) {
+      pill.style.top = `${y}px`;
+      pill.style.height = `${h}px`;
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translate3d(${x}px, 0, 0)`;
+    }
+    if (!animate) {
+      void pill.offsetWidth;
+      window.requestAnimationFrame(() => pill.classList.remove("no-anim"));
     }
   }
 
-  function initOrUpdateDock(forcedPath) {
+  function initOrUpdateDock(forcedPath, animatePill) {
     if (!forcedPath && window.__palmeraNavigatingTo) {
       forcedPath = window.__palmeraNavigatingTo;
     }
     let dock = document.getElementById("palmera-dock");
+    let created = false;
     if (!dock) {
+      created = true;
       dock = document.createElement("nav");
       dock.id = "palmera-dock";
       dock.setAttribute("aria-label", "Navigation mobile rapide");
       dock.innerHTML =
-        `<div class="palmera-dock-indicator" aria-hidden="true"></div>` +
+        `<span class="palmera-dock-pill no-anim" id="palmera-dock-pill" aria-hidden="true"></span>` +
         DOCK_ITEMS.map(
           (it) => `<button type="button" class="palmera-dock-item" data-href="${it.href}" aria-label="${it.label}">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${it.svg}</svg>
-            <span class="palmera-dock-active-label">${it.label}</span>
-          </button>`
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${it.svg}</svg>
+          <span class="palmera-dock-active-label">${it.label}</span>
+        </button>`
         ).join("");
       document.body.appendChild(dock);
-      dock.querySelectorAll(".palmera-dock-item").forEach((btn, toIdx) => {
+      dock.querySelectorAll(".palmera-dock-item").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const fromRoute = normalizeRoute(location.pathname);
-          const toRoute = btn.dataset.href;
-          const fromIdx = DOCK_ITEMS.findIndex((it) => it.href === fromRoute);
-          const dir = fromIdx >= 0 && toIdx < fromIdx ? "backward" : "forward";
-          try {
-            window.sessionStorage.setItem("palmeraNavSlide", JSON.stringify({ from: fromRoute, to: toRoute, dir, ts: Date.now() }));
-          } catch (_) {}
-          initOrUpdateDock(toRoute);
-          window.setTimeout(() => navigateSPA(toRoute), prefersReduced() ? 0 : 190);
+          navigateSPA(btn.dataset.href);
         });
       });
-      if ("ResizeObserver" in window) {
-        new ResizeObserver(() => {
-          const act = dock.querySelector(".palmera-dock-item.is-active");
-          if (act) positionDockIndicator(dock, act, true);
-        }).observe(dock);
+      if (!window.__palmeraDockResizeBound) {
+        window.__palmeraDockResizeBound = true;
+        window.addEventListener("resize", () => {
+          const d = document.getElementById("palmera-dock");
+          const act = d && d.querySelector(".palmera-dock-item.is-active");
+          if (d && act) positionDockPill(d, act, false);
+        }, { passive: true });
       }
     }
     const activeRoute = normalizeRoute(forcedPath || location.pathname);
@@ -772,28 +796,14 @@
       if (isAct) activeBtn = btn;
     });
     if (activeBtn) {
-      let slideFromBtn = null;
-      if (!window.__palmeraSlidOnce) {
-        window.__palmeraSlidOnce = true;
-        try {
-          const raw = window.sessionStorage.getItem("palmeraNavSlide");
-          if (raw && !forcedPath) {
-            const info = JSON.parse(raw);
-            if (info && Date.now() - info.ts < 3000 && info.to === activeRoute && info.from !== activeRoute) {
-              slideFromBtn = dock.querySelector(`.palmera-dock-item[data-href="${info.from}"]`);
-              window.setTimeout(() => { try { window.sessionStorage.removeItem("palmeraNavSlide"); } catch (_) {} }, 1200);
-            }
-          }
-        } catch (_) {}
+      const shouldAnimate = Boolean(animatePill && !created);
+      if (created) {
+        // Mesure après peinture des polices/layout pour caler la pilule sans saut
+        positionDockPill(dock, activeBtn, false);
+        window.requestAnimationFrame(() => positionDockPill(dock, activeBtn, false));
+      } else {
+        positionDockPill(dock, activeBtn, shouldAnimate);
       }
-      window.requestAnimationFrame(() => {
-        if (slideFromBtn) {
-          positionDockIndicator(dock, slideFromBtn, true);
-          window.requestAnimationFrame(() => positionDockIndicator(dock, activeBtn, false));
-        } else {
-          positionDockIndicator(dock, activeBtn, !dock.querySelector(".palmera-dock-indicator.is-ready"));
-        }
-      });
     }
   }
 
@@ -1999,6 +2009,7 @@
 
   function boot() {
     applyRouteMeta();
+    applyArrivalSlide();
     initNavScrollState();
     initScrollProgress();
     initCustomCursor();
