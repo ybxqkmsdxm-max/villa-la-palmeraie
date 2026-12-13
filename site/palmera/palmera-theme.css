@@ -1013,7 +1013,7 @@ dialog.palmera-modal-backdrop::backdrop {
   to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
 }
 
-/* #11 Floating Dock (motion-primitives/dock) — affiché uniquement sur mobile <= 809px */
+/* #11 Floating Dock (Expanding Dock Framer + motion-primitives) — affiché uniquement sur mobile <= 809px */
 #palmera-dock {
   position: fixed;
   left: 50%;
@@ -1034,9 +1034,28 @@ dialog.palmera-modal-backdrop::backdrop {
   border: 1px solid var(--palmera-sand-6);
   box-shadow: 0 14px 36px rgba(29, 59, 49, 0.18);
   box-sizing: border-box;
+  view-transition-name: palmera-dock;
+}
+.palmera-dock-indicator {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--palmera-jade-12);
+  box-shadow: 0 3px 10px rgba(29, 59, 49, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+}
+.palmera-dock-indicator.is-ready {
+  opacity: 1;
 }
 .palmera-dock-item {
   position: relative;
+  z-index: 1;
   height: 44px;
   min-width: 40px;
   padding: 0 4px;
@@ -1051,7 +1070,7 @@ dialog.palmera-modal-backdrop::backdrop {
   text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 180ms ease, color 180ms ease, padding 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 200ms ease, padding 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .palmera-dock-item svg {
   width: 20px;
@@ -1067,13 +1086,73 @@ dialog.palmera-modal-backdrop::backdrop {
   white-space: nowrap;
 }
 .palmera-dock-item.is-active {
-  background: var(--palmera-jade-12);
+  background: transparent;
   color: var(--palmera-sand-1);
   padding: 0 13px;
-  box-shadow: 0 3px 10px rgba(29, 59, 49, 0.28);
+}
+@keyframes palmeraDockLabelSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
 }
 .palmera-dock-item.is-active .palmera-dock-active-label {
   display: inline-block;
+  animation: palmeraDockLabelSlide 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Transitions directionnelles par slide entre pages (Modern Web Guidance) */
+@keyframes palmeraSlideOutLeft {
+  to { transform: translateX(-18%); opacity: 0; }
+}
+@keyframes palmeraSlideInRight {
+  from { transform: translateX(100%); }
+}
+@keyframes palmeraSlideOutRight {
+  to { transform: translateX(18%); opacity: 0; }
+}
+@keyframes palmeraSlideInLeft {
+  from { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html:active-view-transition-type(forward)::view-transition-old(root) {
+    animation-name: palmeraSlideOutLeft;
+  }
+  html:active-view-transition-type(forward)::view-transition-new(root) {
+    animation-name: palmeraSlideInRight;
+  }
+  html:active-view-transition-type(backward)::view-transition-old(root) {
+    animation-name: palmeraSlideOutRight;
+  }
+  html:active-view-transition-type(backward)::view-transition-new(root) {
+    animation-name: palmeraSlideInLeft;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palmera-dock-indicator,
+  .palmera-dock-item {
+    transition: none !important;
+  }
+  .palmera-dock-item.is-active .palmera-dock-active-label {
+    animation: none !important;
+  }
+  ::view-transition-group(root) {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 809px) {

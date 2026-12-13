@@ -687,6 +687,44 @@
     { href: "/contact", label: "Contact", svg: '<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/>' },
   ];
 
+  // Lecture de la direction du slide cross-document (View Transitions API)
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagereveal", (e) => {
+      if (!e || !e.viewTransition) return;
+      try {
+        const raw = window.sessionStorage.getItem("palmeraNavSlide");
+        if (!raw) return;
+        const info = JSON.parse(raw);
+        if (info && Date.now() - info.ts < 4000 && info.dir) {
+          e.viewTransition.types.add(info.dir);
+        }
+      } catch (_) {}
+    });
+  }
+
+  function positionDockIndicator(dock, activeBtn, immediate) {
+    if (!dock || !activeBtn) return;
+    const ind = dock.querySelector(".palmera-dock-indicator");
+    if (!ind) return;
+    const dr = dock.getBoundingClientRect();
+    const br = activeBtn.getBoundingClientRect();
+    if (!br.width) return;
+    const x = br.left - dr.left;
+    if (immediate) {
+      const prev = ind.style.transition;
+      ind.style.transition = "none";
+      ind.style.width = `${br.width.toFixed(1)}px`;
+      ind.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      ind.classList.add("is-ready");
+      void ind.offsetWidth;
+      ind.style.transition = prev || "";
+    } else {
+      ind.style.width = `${br.width.toFixed(1)}px`;
+      ind.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      ind.classList.add("is-ready");
+    }
+  }
+
   function initOrUpdateDock(forcedPath) {
     if (!forcedPath && window.__palmeraNavigatingTo) {
       forcedPath = window.__palmeraNavigatingTo;
@@ -696,26 +734,67 @@
       dock = document.createElement("nav");
       dock.id = "palmera-dock";
       dock.setAttribute("aria-label", "Navigation mobile rapide");
-      dock.innerHTML = DOCK_ITEMS.map(
-        (it) => `<button type="button" class="palmera-dock-item" data-href="${it.href}" aria-label="${it.label}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${it.svg}</svg>
-          <span class="palmera-dock-active-label">${it.label}</span>
-        </button>`
-      ).join("");
+      dock.innerHTML =
+        `<div class="palmera-dock-indicator" aria-hidden="true"></div>` +
+        DOCK_ITEMS.map(
+          (it) => `<button type="button" class="palmera-dock-item" data-href="${it.href}" aria-label="${it.label}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${it.svg}</svg>
+            <span class="palmera-dock-active-label">${it.label}</span>
+          </button>`
+        ).join("");
       document.body.appendChild(dock);
-      dock.querySelectorAll(".palmera-dock-item").forEach((btn) => {
+      dock.querySelectorAll(".palmera-dock-item").forEach((btn, toIdx) => {
         btn.addEventListener("click", () => {
-          initOrUpdateDock(btn.dataset.href);
-          navigateSPA(btn.dataset.href);
+          const fromRoute = normalizeRoute(location.pathname);
+          const toRoute = btn.dataset.href;
+          const fromIdx = DOCK_ITEMS.findIndex((it) => it.href === fromRoute);
+          const dir = fromIdx >= 0 && toIdx < fromIdx ? "backward" : "forward";
+          try {
+            window.sessionStorage.setItem("palmeraNavSlide", JSON.stringify({ from: fromRoute, to: toRoute, dir, ts: Date.now() }));
+          } catch (_) {}
+          initOrUpdateDock(toRoute);
+          window.setTimeout(() => navigateSPA(toRoute), prefersReduced() ? 0 : 190);
         });
       });
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(() => {
+          const act = dock.querySelector(".palmera-dock-item.is-active");
+          if (act) positionDockIndicator(dock, act, true);
+        }).observe(dock);
+      }
     }
     const activeRoute = normalizeRoute(forcedPath || location.pathname);
+    let activeBtn = null;
     dock.querySelectorAll(".palmera-dock-item").forEach((btn) => {
       const isAct = btn.dataset.href === activeRoute;
       btn.classList.toggle("is-active", isAct);
       btn.setAttribute("aria-current", isAct ? "page" : "false");
+      if (isAct) activeBtn = btn;
     });
+    if (activeBtn) {
+      let slideFromBtn = null;
+      if (!window.__palmeraSlidOnce) {
+        window.__palmeraSlidOnce = true;
+        try {
+          const raw = window.sessionStorage.getItem("palmeraNavSlide");
+          if (raw && !forcedPath) {
+            const info = JSON.parse(raw);
+            if (info && Date.now() - info.ts < 3000 && info.to === activeRoute && info.from !== activeRoute) {
+              slideFromBtn = dock.querySelector(`.palmera-dock-item[data-href="${info.from}"]`);
+              window.setTimeout(() => { try { window.sessionStorage.removeItem("palmeraNavSlide"); } catch (_) {} }, 1200);
+            }
+          }
+        } catch (_) {}
+      }
+      window.requestAnimationFrame(() => {
+        if (slideFromBtn) {
+          positionDockIndicator(dock, slideFromBtn, true);
+          window.requestAnimationFrame(() => positionDockIndicator(dock, activeBtn, false));
+        } else {
+          positionDockIndicator(dock, activeBtn, !dock.querySelector(".palmera-dock-indicator.is-ready"));
+        }
+      });
+    }
   }
 
   // ------------------------------------------------------------------
