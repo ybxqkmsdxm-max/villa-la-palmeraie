@@ -95,7 +95,7 @@ const server = http.createServer((req, res) => {
   const stat = fs.statSync(filePath);
   const headers = { "Content-Type": ct, "Access-Control-Allow-Origin": "*" };
   // Assets Framer à nom hashé : cache long immutable (change de nom à chaque contenu)
-  if (clean.startsWith("/framer/") && (clean.includes("/assets/") || clean.includes("/images/") || clean.includes("/sites/") || clean.includes("/modules/") || clean.includes("/cms/") || /\.(woff2|mjs)$/.test(clean))) {
+  if (clean.startsWith("/palmera/") && (clean.includes("/assets/") || clean.includes("/images/") || clean.includes("/sites/") || clean.includes("/modules/") || clean.includes("/cms/") || /\.(woff2|mjs)$/.test(clean))) {
     headers["Cache-Control"] = "public, max-age=31536000, immutable";
   }
   const acceptsGzip = (req.headers["accept-encoding"] || "").includes("gzip");

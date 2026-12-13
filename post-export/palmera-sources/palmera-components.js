@@ -2,11 +2,50 @@
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  // --- Interception des images CMS framerusercontent.com -> /framer/images/ locales ---
+  // --- Interception des images CMS -> /palmera/images/ locales avec noms propres ---
+  const PHOTO_RENAME_MAP = {
+    "BpyFXgVjTsWyjqKRvSNpMKx3S0.jpg": "hero-piscine-palmiers.jpg",
+    "knxbeOZTgaB7PioYWyWeZbtj9A.jpg": "banniere-villa-jour.jpg",
+    "oQlVsOEJHDIJeHqz7RG5TBNaXM.jpg": "histoire-piscine-villa.jpg",
+    "S8E0ZRL3qWu4FGFmfjmwb9diIv8.jpg": "accueil-table-hotes.jpg",
+    "NWRWKDLeyACMLDPWF9LuR3Q1tmY.jpg": "journal-terrasse-haute.jpg",
+    "sXRjEFOgarSCaQqBTlVTYI0eRQ.jpg": "service-restaurant-table.jpg",
+    "mMbuUXf6I3uief7dRlzE5KmCjQ.jpg": "journal-plage-avepozo.jpg",
+    "F6TGMb4lxxEGl9Oe4hoKcNb31Y4.jpg": "suite-horizon-mer.jpg",
+    "ZZg75WJS1Y9gEX2gbZSy2Ih7pFI.jpg": "suite-vue-piscine.jpg",
+    "utCEIcnbjlito3X1nVD8i8B5qJU.jpg": "suite-familiale-jardin.jpg",
+    "MBYpmJ3oSC4KVNubh2vxq6Wy1fI.jpg": "suite-jardin-indigo.jpg",
+    "zcEWYcQeMKFK1Xfp5zNaislyTag.jpg": "pavillon-piscine-jardin.jpg",
+    "fTVtpXxHUPGqroLMhJgvUwBr7w.jpg": "suite-long-sejour-terrasse.jpg",
+    "S3MsBdcKM5cJmOKJksv7u1SghY.jpg": "services-hero-cour.jpg",
+    "yZZAsH37aha2TSFvKMY392cZk.jpg": "service-navette-parking.jpg",
+    "KxB8WvgOsExPTrLWmfEDu5MHD6E.jpg": "service-confort-salon.jpg",
+    "jQZ6t4dYqvILxSc6IczQGSqWog.jpg": "service-piscine-jardin.jpg",
+    "Jk1sOdKWUNnLUIz0CPQE9SdkCAU.jpg": "service-accueil-terrasse.jpg",
+    "0wTKAwU0zpsKorADDlDt9S8.jpg": "table-hero-petit-dejeuner.jpg",
+    "GlubszLsVfAAF0YQUu6qhcYHLyU.jpg": "table-banniere-terrasse.jpg",
+    "jvXOHj0tsFUXtLCOPo0JU0KS8.jpg": "table-diner-piscine.jpg",
+    "p8my9vEq136FshHeAfCzboSgPPY.jpg": "table-terrasse-ombragee.jpg",
+    "l6KUfoXRIZlcvtwhFDafwdbkM.jpg": "apropos-banniere-villa.jpg",
+    "fu7704LOuub0FoDZ4GzEd2uTIls.jpg": "apropos-piscine-parasols.jpg",
+    "wScVVvcV3otS0pfxbkwUsgUvbQ.jpg": "apropos-cuisine-table.jpg",
+    "ttsbgAMiND9H5E4LyiSyhpQXM8Q.jpg": "apropos-suite-soignee.jpg",
+    "OFfJOiLZgrwf44HMmjMNsPeZxmg.jpg": "apropos-terrasse-canopee.jpg",
+    "Apb9fpzf6k34xQymPWUCZyP4bQ.jpg": "galerie-hero-piscine.jpg",
+    "YnircrNZxUREwfsro0NwdGoki8.jpg": "galerie-piscine-palmiers.jpg",
+    "S0ZHD901odrdTPjMvEcgeFZLjY.jpg": "galerie-terrasse-haute.jpg",
+    "AyrrDhZdDav816xjyT3KhUvLVqc.jpg": "galerie-sejour-lumineux.jpg",
+    "PMQLDK3PwC04dzDLOTTsLfYsx4.jpg": "galerie-suite-indigo.jpg",
+    "7ZHZXX9xBxF0TZ9doCp9YTVhQg.jpg": "galerie-jardin-bassin.jpg",
+    "YquqAf7Q280sNbQ9G8sKz3BZzOw.jpg": "galerie-plage-avepozo.jpg",
+    "ACaZuX79qNSdW4XD6OD3HF8htY.svg": "logo-palmeraie-clair.svg",
+    "fWdLewwJif07iYhbcxqNWAjHHhs.svg": "logo-palmeraie-sombre.svg",
+    "k9AFFrfhwPzPxQwfkWNbkWtVqNo.svg": "signature-palmeraie.svg"
+  };
   const FRAMER_IMG_RE = /https?:\/\/framerusercontent\.com\/images\/([A-Za-z0-9._-]+)(?:\?[^\s,"')]*)?/gi;
   function rewriteFramerImgUrl(val) {
     if (typeof val !== "string" || val.indexOf("framerusercontent.com/images/") === -1) return val;
-    return val.replace(FRAMER_IMG_RE, "/framer/images/$1");
+    return val.replace(FRAMER_IMG_RE, (_, fname) => "/palmera/images/" + (PHOTO_RENAME_MAP[fname] || fname));
   }
   function rewriteRemoteImages(root) {
     const scope = root || document;
@@ -518,7 +557,7 @@
       document.querySelectorAll('img[src*="BpyFXgVjTsWyjqKRvSNpMKx3S0"]').forEach((img) => {
         if (img.closest("#palmera-compare-section")) return;
         img.srcset = "";
-        img.src = "/framer/images/gm-05-about-hero.jpg";
+        img.src = "/palmera/images/gm-05-about-hero.jpg";
       });
     }
     // Portraits équipe sur /about : en navigation SPA, le CMS Framer réinjecte
@@ -527,9 +566,9 @@
     // wScVVvc… comme photo de plat et ne doit pas être touché.
     if (pathNow() === "/about") {
       const teamSwaps = [
-        ["fu7704LOuub0FoDZ4GzEd2uTIls", "/framer/images/team-jonathan.jpg"],
-        ["wScVVvcV3otS0pfxbkwUsgUvbQ", "/framer/images/team-marco.jpg"],
-        ["ttsbgAMiND9H5E4LyiSyhpQXM8Q", "/framer/images/team-service.jpg"],
+        ["fu7704LOuub0FoDZ4GzEd2uTIls", "/palmera/images/team-jonathan.jpg"],
+        ["wScVVvcV3otS0pfxbkwUsgUvbQ", "/palmera/images/team-marco.jpg"],
+        ["ttsbgAMiND9H5E4LyiSyhpQXM8Q", "/palmera/images/team-service.jpg"],
       ];
       for (const [from, to] of teamSwaps) {
         document.querySelectorAll(`img[src*="${from}"]`).forEach((img) => {
@@ -1109,12 +1148,12 @@
     sec.style.padding = "28px 24px";
     sec.dataset.palmeraRoute = "/about";
     sec.innerHTML = `
-      <img class="palmera-haikei-bg" src="/framer/assets/palmera/haikei-blobs.svg" alt="" aria-hidden="true">
+      <img class="palmera-haikei-bg" src="/palmera/assets/palmera/haikei-blobs.svg" alt="" aria-hidden="true">
       <p style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--palmera-bronze-11);margin:0 0 6px">Architecture &amp; Ambiance</p>
       <h2 style="font-family:'Zodiak',serif;font-size:32px;margin:0;color:var(--palmera-jade-12)">La Villa sous toutes ses lumières.</h2>
       <div class="palmera-compare-wrap" id="palmera-compare-box" tabindex="0" aria-label="Glisser pour comparer la villa de jour et en soirée">
-        <img src="/framer/images/gm-05-about-hero.jpg" alt="Villa la Palmeraie en plein jour">
-        <img src="/framer/images/gm-05-evening.jpg" class="palmera-compare-after" id="palmera-cmp-after" alt="Villa la Palmeraie en soirée">
+        <img src="/palmera/images/gm-05-about-hero.jpg" alt="Villa la Palmeraie en plein jour">
+        <img src="/palmera/images/gm-05-evening.jpg" class="palmera-compare-after" id="palmera-cmp-after" alt="Villa la Palmeraie en soirée">
         <div class="palmera-compare-line" id="palmera-cmp-line"></div>
         <div class="palmera-compare-handle" id="palmera-cmp-handle">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
@@ -1213,7 +1252,7 @@
     sec.style.padding = "28px 24px";
     sec.dataset.palmeraRoute = p;
     sec.innerHTML = `
-      <img class="palmera-haikei-bg" src="/framer/assets/palmera/haikei-blurry.svg" alt="" aria-hidden="true">
+      <img class="palmera-haikei-bg" src="/palmera/assets/palmera/haikei-blurry.svg" alt="" aria-hidden="true">
       <p style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--palmera-bronze-11);margin:0 0 6px">Informations pratiques · Avépozo, Lomé</p>
       <h2 style="font-family:'Zodiak',serif;font-size:32px;margin:0;color:var(--palmera-jade-12)">Questions fréquentes.</h2>
       <div class="palmera-faq-list">
@@ -1245,11 +1284,11 @@
     if (!host) return;
 
     const SUITES = [
-      { id: "horizon", name: "Suite Horizon Mer", price: 39000, img: "/framer/images/F6TGMb4lxxEGl9Oe4hoKcNb31Y4.jpg", cap: "2 pers." },
-      { id: "piscine", name: "Suite Vue Piscine", price: 45000, img: "/framer/images/ZZg75WJS1Y9gEX2gbZSy2Ih7pFI.jpg", cap: "2 pers." },
-      { id: "famille", name: "Suite Familiale Jardin", price: 52000, img: "/framer/images/utCEIcnbjlito3X1nVD8i8B5qJU.jpg", cap: "4 pers." },
-      { id: "indigo", name: "Suite Jardin Indigo", price: 55000, img: "/framer/images/MBYpmJ3oSC4KVNubh2vxq6Wy1fI.jpg", cap: "2 pers." },
-      { id: "long", name: "Résidence Long Séjour", price: 0, img: "/framer/images/fTVtpXxHUPGqroLMhJgvUwBr7w.jpg", cap: "2–4 pers." },
+      { id: "horizon", name: "Suite Horizon Mer", price: 39000, img: "/palmera/images/suite-horizon-mer.jpg", cap: "2 pers." },
+      { id: "piscine", name: "Suite Vue Piscine", price: 45000, img: "/palmera/images/suite-vue-piscine.jpg", cap: "2 pers." },
+      { id: "famille", name: "Suite Familiale Jardin", price: 52000, img: "/palmera/images/suite-familiale-jardin.jpg", cap: "4 pers." },
+      { id: "indigo", name: "Suite Jardin Indigo", price: 55000, img: "/palmera/images/suite-jardin-indigo.jpg", cap: "2 pers." },
+      { id: "long", name: "Résidence Long Séjour", price: 0, img: "/palmera/images/suite-long-sejour-terrasse.jpg", cap: "2–4 pers." },
     ];
 
     const today = new Date();
@@ -1671,7 +1710,7 @@
     wave.className = "palmera-haikei-waves";
     wave.dataset.palmeraRoute = pathNow();
     wave.innerHTML = `
-      <img src="/framer/assets/palmera/haikei-waves.svg" alt="" aria-hidden="true">
+      <img src="/palmera/assets/palmera/haikei-waves.svg" alt="" aria-hidden="true">
       <div class="palmera-haikei-strip">
         <div class="palmera-haikei-strip-info">
           <strong>Villa la Palmeraie · Avépozo, Lomé</strong>
