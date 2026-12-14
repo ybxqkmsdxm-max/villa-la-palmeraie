@@ -241,6 +241,38 @@
     try { sessionStorage.removeItem("palmeraNavSlide"); } catch (_) {}
   }
 
+  function findFramerRouteLink(target) {
+    const baseNoSlash = location.origin + pathNow();
+    const links = [...document.querySelectorAll("a[href]")].filter((a) => {
+      if (a.closest("#palmera-dock") || a.closest("[data-palmera-route]")) return false;
+      if (!Object.keys(a).some((k) => k.startsWith("__reactProps"))) return false;
+      const raw = (a.getAttribute("href") || "").trim();
+      if (!raw || /^(mailto:|tel:|call:|javascript:|#)/i.test(raw)) return false;
+      try {
+        const u = new URL(raw, baseNoSlash);
+        if (u.origin !== location.origin) return false;
+        const resolved = u.pathname.replace(/\/+$/, "") || "/";
+        return resolved === target;
+      } catch (_) {
+        return false;
+      }
+    });
+    if (!links.length) return null;
+    if (target === "/") {
+      return (
+        links.find((a) => a.closest(".framer-1feb613-container")) ||
+        links.find((a) => a.closest("nav")) ||
+        links.find((a) => a.closest("footer")) ||
+        links[0]
+      );
+    }
+    return (
+      links.find((a) => a.closest("footer")) ||
+      links.find((a) => a.closest("nav")) ||
+      links[0]
+    );
+  }
+
   function navigateSPA(href) {
     const target = normalizeRoute(href);
     const current = pathNow();
@@ -248,24 +280,19 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    const destUrl = target === "/" ? "/" : target + "/";
 
-    window.__palmeraNavigatingTo = target;
+    window.__palmeraNavigatingTo = null;
     initOrUpdateDock(target, true);
-    window.clearTimeout(window.__palmeraNavToResetTimer);
-    window.__palmeraNavToResetTimer = window.setTimeout(() => {
-      window.__palmeraNavigatingTo = null;
-    }, 1500);
 
-    if (prefersReduced() || window.innerWidth > 809) {
-      window.location.assign(destUrl);
+    const link = findFramerRouteLink(target);
+    if (link) {
+      beginRouteSwitch();
+      link.click();
       return;
     }
 
-    // Laisse uniquement la pilule du dock glisser (~230ms) sans déplacer la page latéralement
-    window.setTimeout(() => {
-      window.location.assign(destUrl);
-    }, 230);
+    const destUrl = target === "/" ? "/" : target + "/";
+    window.location.assign(destUrl);
   }
 
   // ------------------------------------------------------------------
@@ -715,13 +742,18 @@
   function positionDockPill(dock, activeBtn, animate) {
     const pill = dock && dock.querySelector("#palmera-dock-pill");
     if (!pill || !activeBtn) return;
-    if (!animate || prefersReduced()) pill.classList.add("no-anim");
-    else pill.classList.remove("no-anim");
     const x = activeBtn.offsetLeft;
     const y = activeBtn.offsetTop;
     const w = activeBtn.offsetWidth;
     const h = activeBtn.offsetHeight;
+    if (!animate && Number(pill.dataset.lastX) === x && Number(pill.dataset.lastW) === w) {
+      return;
+    }
+    if (!animate || prefersReduced()) pill.classList.add("no-anim");
+    else pill.classList.remove("no-anim");
     if (w > 0 && h > 0) {
+      pill.dataset.lastX = String(x);
+      pill.dataset.lastW = String(w);
       pill.style.top = `${y}px`;
       pill.style.height = `${h}px`;
       pill.style.width = `${w}px`;
@@ -767,6 +799,7 @@
         }, { passive: true });
       }
     }
+    const prevActive = dock.querySelector(".palmera-dock-item.is-active");
     const activeRoute = normalizeRoute(forcedPath || location.pathname);
     let activeBtn = null;
     dock.querySelectorAll(".palmera-dock-item").forEach((btn) => {
@@ -776,7 +809,8 @@
       if (isAct) activeBtn = btn;
     });
     if (activeBtn) {
-      const shouldAnimate = Boolean(animatePill && !created);
+      const changedBtn = !created && prevActive && activeBtn !== prevActive;
+      const shouldAnimate = Boolean(!created && (animatePill === true || (changedBtn && animatePill !== false)));
       if (created) {
         // Mesure après peinture des polices/layout pour caler la pilule sans saut
         positionDockPill(dock, activeBtn, false);
@@ -1763,7 +1797,6 @@
         }
       }
       window.__palmeraPendingBookScroll = true;
-      initOrUpdateDock("/contact");
       navigateSPA("/contact");
     });
     row.appendChild(btn);
@@ -1798,7 +1831,6 @@
     if (cta) {
       cta.addEventListener("click", (e) => {
         e.preventDefault();
-        initOrUpdateDock("/contact");
         navigateSPA("/contact");
       });
     }
@@ -2106,14 +2138,19 @@
           window.setTimeout(() => closeToggle.click(), 0);
         }
       }
-      const target = raw === "./" ? "/" : raw.replace(/^\./, "");
+      let target = "/";
+      try {
+        target = new URL(raw, location.origin + pathNow()).pathname.replace(/\/+$/, "") || "/";
+      } catch (_) {
+        target = raw === "./" ? "/" : raw.replace(/^\./, "");
+      }
       window.setTimeout(() => {
-        initOrUpdateDock(location.pathname !== "/" || target === "/" ? location.pathname : target);
+        initOrUpdateDock(location.pathname !== "/" || target === "/" ? location.pathname : target, true);
         syncNavScrollState();
         initMobileHeaderCTA();
       }, 40);
       window.setTimeout(() => {
-        initOrUpdateDock();
+        initOrUpdateDock(undefined, true);
         syncNavScrollState();
         initMobileHeaderCTA();
       }, 240);
