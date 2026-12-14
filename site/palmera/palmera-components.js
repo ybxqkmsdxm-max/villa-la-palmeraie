@@ -273,6 +273,33 @@
     );
   }
 
+  let navSeq = 0;
+  function triggerFramerLink(link) {
+    // Sur iPhone/iPad, Framer (Qn() === true) déplace la navigation SPA de onClick vers memoizedProps.onTap
+    // et remplace onClick par un preventDefault() vide. On invoque donc onTap sur la fibre React si présent.
+    const fiberKey = Object.keys(link).find((k) => k.startsWith("__reactFiber"));
+    let f = fiberKey ? link[fiberKey] : null;
+    for (let i = 0; i < 8 && f; i++, f = f.return) {
+      const onTap = f.memoizedProps && f.memoizedProps.onTap;
+      if (typeof onTap === "function") {
+        const fakeEv = {
+          preventDefault() {},
+          stopPropagation() {},
+          target: link,
+          currentTarget: link,
+          button: 0,
+          metaKey: false,
+          ctrlKey: false,
+          shiftKey: false,
+          altKey: false,
+        };
+        onTap(fakeEv, { point: { x: 0, y: 0 } });
+        return;
+      }
+    }
+    link.click();
+  }
+
   function navigateSPA(href) {
     const target = normalizeRoute(href);
     const current = pathNow();
@@ -281,17 +308,23 @@
       return;
     }
 
+    const seq = ++navSeq;
     window.__palmeraNavigatingTo = null;
     initOrUpdateDock(target, true);
 
+    const destUrl = target === "/" ? "/" : target + "/";
     const link = findFramerRouteLink(target);
     if (link) {
       beginRouteSwitch();
-      link.click();
+      triggerFramerLink(link);
+      window.setTimeout(() => {
+        if (seq === navSeq && pathNow() === current) {
+          window.location.assign(destUrl);
+        }
+      }, 650);
       return;
     }
 
-    const destUrl = target === "/" ? "/" : target + "/";
     window.location.assign(destUrl);
   }
 
