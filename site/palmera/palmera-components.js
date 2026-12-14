@@ -243,8 +243,8 @@
 
   function navigateSPA(href) {
     const target = normalizeRoute(href);
-    const current = normalizeRoute(location.pathname);
-    if (current === target && location.pathname === target) {
+    const current = pathNow();
+    if (current === target) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -252,6 +252,10 @@
 
     window.__palmeraNavigatingTo = target;
     initOrUpdateDock(target, true);
+    window.clearTimeout(window.__palmeraNavToResetTimer);
+    window.__palmeraNavToResetTimer = window.setTimeout(() => {
+      window.__palmeraNavigatingTo = null;
+    }, 1500);
 
     if (prefersReduced() || window.innerWidth > 809) {
       window.location.assign(destUrl);
@@ -1967,26 +1971,41 @@
     }
   }
 
+  function syncNavScrollState() {
+    const scrolled = window.scrollY > 4;
+    document.documentElement.classList.toggle("palmera-nav-scrolled", scrolled);
+    if (!scrolled) {
+      document
+        .querySelectorAll('.framer-1feb613-container nav:not([data-framer-name*="Open"]) [data-framer-name="Background"]')
+        .forEach((bg) => {
+          bg.style.opacity = "0";
+        });
+    }
+  }
+
   function initNavScrollState() {
-    if (window.__palmeraNavScrollInit) return;
+    if (window.__palmeraNavScrollInit) {
+      syncNavScrollState();
+      return;
+    }
     window.__palmeraNavScrollInit = true;
-    const sync = () => {
-      document.documentElement.classList.toggle("palmera-nav-scrolled", window.scrollY > 4);
-    };
-    window.addEventListener("scroll", sync, { passive: true });
-    sync();
+    window.addEventListener("scroll", syncNavScrollState, { passive: true });
+    syncNavScrollState();
   }
 
   function applyHeroImmediate() {
     rewriteRemoteImages(document);
     applyHeroStampAndBadge();
     enhanceSignature();
+    initMobileHeaderCTA();
   }
 
   function boot() {
     applyRouteMeta();
     applyArrivalSlide();
     initNavScrollState();
+    initOrUpdateDock();
+    initMobileHeaderCTA();
     initScrollProgress();
     initCustomCursor();
     applyHeroImmediate();
@@ -2003,6 +2022,8 @@
     };
     const scheduleEnhance = () => {
       applyRouteMeta();
+      syncNavScrollState();
+      initMobileHeaderCTA();
       if (pathNow() !== lastPath) {
         lastPath = pathNow();
         clearRouteInjections(pathNow());
@@ -2022,18 +2043,40 @@
     const origPush = history.pushState;
     history.pushState = function () {
       const res = origPush.apply(this, arguments);
+      window.__palmeraNavigatingTo = null;
       beginRouteSwitch();
-      initOrUpdateDock();
+      syncNavScrollState();
+      window.requestAnimationFrame(syncNavScrollState);
+      window.setTimeout(syncNavScrollState, 120);
+      initOrUpdateDock(location.pathname, true);
       scheduleEnhance();
       return res;
     };
     const origReplace = history.replaceState;
     history.replaceState = function () {
       const res = origReplace.apply(this, arguments);
-      initOrUpdateDock();
+      window.__palmeraNavigatingTo = null;
+      syncNavScrollState();
+      window.requestAnimationFrame(syncNavScrollState);
+      window.setTimeout(syncNavScrollState, 120);
+      initOrUpdateDock(location.pathname, false);
       return res;
     };
-    window.addEventListener("popstate", () => { beginRouteSwitch(); initOrUpdateDock(); scheduleEnhance(); });
+    window.addEventListener("popstate", () => {
+      window.__palmeraNavigatingTo = null;
+      beginRouteSwitch();
+      syncNavScrollState();
+      window.requestAnimationFrame(syncNavScrollState);
+      window.setTimeout(syncNavScrollState, 120);
+      initOrUpdateDock(location.pathname, true);
+      scheduleEnhance();
+    });
+    window.addEventListener("pageshow", () => {
+      window.__palmeraNavigatingTo = null;
+      syncNavScrollState();
+      initOrUpdateDock(location.pathname, false);
+      initMobileHeaderCTA();
+    });
     document.addEventListener("click", (e) => {
       const a = e.target && e.target.closest ? e.target.closest("a[href], button.palmera-mobile-book-btn") : null;
       if (!a) return;
@@ -2056,9 +2099,24 @@
       }
       const raw = a.getAttribute("href");
       if (!raw || raw.startsWith("http") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
+      const openNav = !a.closest("#palmera-dock") && document.querySelector('.framer-1feb613-container nav[data-framer-name*="Open"]');
+      if (openNav && !a.closest("nav")) {
+        const closeToggle = openNav.querySelector('[data-framer-name="Icon Placeholder"]');
+        if (closeToggle && typeof closeToggle.click === "function") {
+          window.setTimeout(() => closeToggle.click(), 0);
+        }
+      }
       const target = raw === "./" ? "/" : raw.replace(/^\./, "");
-      window.setTimeout(() => initOrUpdateDock(location.pathname !== "/" || target === "/" ? location.pathname : target), 40);
-      window.setTimeout(() => initOrUpdateDock(), 240);
+      window.setTimeout(() => {
+        initOrUpdateDock(location.pathname !== "/" || target === "/" ? location.pathname : target);
+        syncNavScrollState();
+        initMobileHeaderCTA();
+      }, 40);
+      window.setTimeout(() => {
+        initOrUpdateDock();
+        syncNavScrollState();
+        initMobileHeaderCTA();
+      }, 240);
     }, true);
 
     if (document.body && "MutationObserver" in window) {
