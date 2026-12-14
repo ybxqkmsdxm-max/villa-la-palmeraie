@@ -1131,14 +1131,34 @@ dialog.palmera-modal-backdrop::backdrop {
     display: none !important;
   }
 
-  /* Imbrication sûre du Hero mobile sous le header fixe et au-dessus du Dock bas */
-  section[data-framer-name="Phone"],
-  section:has(.framer-u9k5ob) {
+  /* Imbrication sûre du Hero mobile sous le header fixe et sans débordement sur <main> */
+  div:has(> section.framer-og2v7z),
+  .framer-2imqqa-container,
+  .framer-1u57jj0-container,
+  .framer-cmrojn-container,
+  .framer-x40myh-container,
+  .framer-1a0m7s1-container,
+  .framer-teowjn-container,
+  .framer-19l2hbf-container {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  section.framer-og2v7z {
+    height: auto !important;
+    min-height: 420px !important;
+    padding-top: 116px !important;
+    padding-bottom: 52px !important;
+    justify-content: flex-end !important;
+  }
+  section.framer-og2v7z:has(a.framer-1ryuiob) {
     height: auto !important;
     min-height: 100svh !important;
     padding-top: 84px !important;
     padding-bottom: 88px !important;
     justify-content: flex-start !important;
+  }
+  #palmera-custom-cursor {
+    display: none !important;
   }
   section:has(.framer-u9k5ob) [data-framer-name="Content"],
   section:has(.framer-u9k5ob) [data-framer-name="Hero Section Headline"] {
@@ -1215,7 +1235,13 @@ dialog.palmera-modal-backdrop::backdrop {
     padding: 0 18px;
   }
   footer {
-    padding-bottom: 92px !important;
+    padding-bottom: 116px !important;
+  }
+  .palmera-bdb-cell {
+    padding: 12px 10px !important;
+  }
+  .palmera-bdb-value {
+    font-size: 13px !important;
   }
 
   #palmera-dock {

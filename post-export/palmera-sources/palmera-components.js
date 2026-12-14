@@ -373,8 +373,14 @@
     ["The Garden Villa is a fully private retreat set within the hotel grounds. With its own entrance, outdoor terrace, plunge pool, and living room, it operates as a self-contained luxury residence. Ideal for honeymoons, extended stays, or guests who value absolute privacy.", "Le Pavillon Piscine & Jardin offre le calme d’une maison d’hôtes : vue dégagée sur la piscine, climatisation silencieuse et parking sécurisé 24h/24."],
     ["The Penthouse Suite occupies the top floor with panoramic city views from every room. A full dining area, private terrace, walk-in wardrobe, and butler service set this apart from anything else in the building. The master bathroom is finished in Calacatta marble with a deep soaking tub and dual rain showers.", "La Suite Résidence Long Séjour est prête à vivre : salon-bureau, kitchenette équipée, Wi-Fi stable et accueil en français, anglais ou allemand."],
 
-    // FAQs Rooms CMS
+    // FAQs Rooms CMS & équipe
+    ["What time is check-in and check-out?", "Quels sont les horaires d’arrivée et de départ ?"],
     ["Check-in is from 3pm. Check-out is by 11am. Early check-in and late check-out can be arranged subject to availability. Please contact us in advance and we will do our best to accommodate you.", "L’arrivée s’effectue à partir de 14h00 et le départ jusqu’à 12h00. Une arrivée anticipée ou un départ tardif peut être organisé selon disponibilité."],
+    ["Jonathan Reed", "Direction & Accueil"],
+    ["General Manager", "Français · Anglais · Allemand"],
+    ["Marco Ricci", "Cuisine Maison & Grillades"],
+    ["Head Chef", "Chef de cuisine"],
+    ["Elena Vasquez", "Service & entretien"],
     ["Is breakfast included in the room rate?", "Le petit-déjeuner est-il proposé sur place ?"],
     ["Breakfast is not included in the standard room rate but is available daily in the restaurant from 7am to 11am. A continental option can also be arranged for in-room delivery.", "Un petit-déjeuner complet est servi chaque matin sur notre terrasse haute face à la brise marine ou près de la piscine. Pensez à nous préciser votre préférence lors de la réservation."],
     ["Do you allow pets?", "La navette aéroport est-elle incluse ?"],
@@ -630,12 +636,14 @@
       }
     }
     document.querySelectorAll("a[href]").forEach((a) => {
-      const h = a.getAttribute("href") || "";
+      const h = (a.getAttribute("href") || "").trim();
       if (/booking\.com|damircosic\.com|framer\.link|framer\.com/i.test(h)) {
-        a.setAttribute("href", "./contact");
+        a.setAttribute("href", "/contact/");
         a.removeAttribute("target");
-      } else if (/mailto:(?:privacy|info)@thehotel\.com/i.test(h)) {
+      } else if (/mailto:(?:privacy|info)@thehotel\.com/i.test(h) || h === "mailto:") {
         a.setAttribute("href", "mailto:villalapalmeraie@yahoo.fr");
+      } else if (h === "call:" || h === "tel:") {
+        a.setAttribute("href", "tel:+22893022727");
       }
     });
   }
@@ -686,7 +694,7 @@
   let cursorX = -200, cursorY = -200, targetX = -200, targetY = -200, cursorActive = false;
 
   function initCustomCursor() {
-    if (!finePointer() || prefersReduced() || cursorRoot) return;
+    if (!finePointer() || window.innerWidth <= 809 || prefersReduced() || cursorRoot) return;
     cursorRoot = document.createElement("div");
     cursorRoot.id = "palmera-custom-cursor";
     cursorRoot.setAttribute("aria-hidden", "true");
@@ -1822,7 +1830,7 @@
           <a href="tel:+22893022727" style="color:#fdfdfc;text-decoration:none;font-weight:600">+228 93 02 27 27</a>
           <span style="opacity:.5">·</span>
           <a href="tel:+22822709946" style="color:#fdfdfc;text-decoration:none">+228 22 70 99 46</a>
-          <a href="./contact" class="palmera-haikei-book-cta" style="background:#fdfdfc;color:#1d3b31;padding:7px 14px;border-radius:3px;text-decoration:none;font-weight:600;font-size:12px;box-shadow:0 3px 0 #c8c7c1">Réserver en direct</a>
+          <a href="/contact/" class="palmera-haikei-book-cta" style="background:#fdfdfc;color:#1d3b31;padding:7px 14px;border-radius:3px;text-decoration:none;font-weight:600;font-size:12px;box-shadow:0 3px 0 #c8c7c1">Réserver en direct</a>
         </div>
       </div>
     `;
