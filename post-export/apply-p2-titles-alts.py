@@ -18,7 +18,7 @@ TITLES = {
 "index.html": ("Villa la Palmeraie — Maison d’hôtes face à l’océan à Avépozo, Lomé",
  "Quatre suites autour d’une piscine en mosaïque à Avépozo, Lomé : cuisine maison franco-togolaise, accueil attentif et transfert aéroport offert. Réservation directe."),
 "about/index.html": ("Notre maison — Villa la Palmeraie | Avépozo, Lomé",
- "Maison d’hôtes intime à taille humaine à Avépozo : 4 suites, piscine mosaïque et transfert aéroport inclus. Découvrez l’histoire et l’équipe de la Villa la Palmeraie."),
+ "Quatre suites autour d’une piscine à Avépozo, avec transfert aéroport inclus. Découvrez la Villa la Palmeraie et son équipe."),
 "contact/index.html": ("Réservation et accès — Villa la Palmeraie, Avépozo Lomé",
  "Réservez votre suite à la Villa la Palmeraie : réponse rapide de notre équipe, transfert aéroport offert et accès facile à Avépozo, Lomé. Contactez-nous."),
 "dining/index.html": ("Table d’hôtes — Cuisine franco-togolaise en terrasse | Villa la Palmeraie",

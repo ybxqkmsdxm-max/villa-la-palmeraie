@@ -1174,13 +1174,13 @@
     if (existingSig && isVis(existingSig)) return;
     if (existingSig) existingSig.remove();
     const isHome = pathNow() === "/";
-    const targetBtn = [...document.querySelectorAll("a.framer-1ryuiob")].find((a) => isVis(a) && /notre histoire|la maison|meet the team|our story/i.test(a.textContent));
+    const targetBtn = [...document.querySelectorAll("a.framer-1ryuiob")].find((a) => isVis(a) && /notre histoire|notre maison|la maison|meet the team|our story/i.test(a.textContent));
     let anchor = targetBtn?.parentElement;
     if (anchor && anchor.parentElement && getComputedStyle(anchor.parentElement).display === "flex") {
       anchor = anchor.parentElement;
     }
     if (!anchor && !isHome) {
-      const storyPara = [...document.querySelectorAll("p")].find((p) => isVis(p) && /nichée dans un quartier|independently owned/i.test(p.textContent));
+      const storyPara = [...document.querySelectorAll("p")].find((p) => isVis(p) && /installée dans un quartier|nichée dans un quartier|independently owned/i.test(p.textContent));
       anchor = storyPara?.closest('[data-framer-component-type="RichTextContainer"]')?.parentElement;
     }
     if (!anchor) return;
